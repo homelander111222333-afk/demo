@@ -30,10 +30,7 @@ const InfiniteCarousel = ({ items }) => {
     <div className="overflow-hidden py-8" style={{ width: '100%' }}>
       <motion.div
         className="flex gap-6"
-        style={{
-          x: x,
-          transform: `translateX(${wrap(0, -totalWidth, x.get())}px)`
-        }}
+        style={{ x }}
         drag="x"
         dragConstraints={{ left: 0, right: 0 }}
         onDragStart={() => {
