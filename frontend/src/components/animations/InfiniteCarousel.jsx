@@ -1,6 +1,5 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, useMotionValue, useAnimationFrame } from 'framer-motion';
-import { wrap } from '@popmotion/popcorn';
 
 const InfiniteCarousel = ({ items }) => {
   const baseVelocity = -0.5;
@@ -11,12 +10,21 @@ const InfiniteCarousel = ({ items }) => {
   useAnimationFrame((t, delta) => {
     if (!isDragging.current) {
       let moveBy = velocity * (delta / 16);
-      x.set(x.get() + moveBy);
+      let currentX = x.get();
+      x.set(currentX + moveBy);
+      
+      // Loop the carousel
+      const itemWidth = 320;
+      const totalWidth = items.length * itemWidth;
+      if (currentX <= -totalWidth) {
+        x.set(0);
+      } else if (currentX >= 0) {
+        x.set(-totalWidth);
+      }
     }
   });
 
   const itemWidth = 320;
-  const totalWidth = items.length * itemWidth;
 
   return (
     <div className="overflow-hidden py-8" style={{ width: '100%' }}>
